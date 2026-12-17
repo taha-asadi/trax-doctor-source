@@ -1,0 +1,65 @@
+/* OAuthButton — CSS ported from quantusphere-auth-account.html lines 354-381. */
+
+.button {
+  width: 100%;
+  padding: 14px 20px;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-medium);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out-quart);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--bg-glass);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* The "Coming soon" tag shown on the disabled Apple button. */
+.badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-soft);
+  color: var(--text-tertiary);
+  margin-left: 4px;
+}
+
+.google {
+  /* No per-provider overrides for Google — the multi-color SVG provides
+     the brand. The standard hover state above applies. */
+}
+
+.apple {
+  /* No per-provider overrides for Apple yet either. The disabled state
+     handles the visual cue once disabled=true is passed. */
+}

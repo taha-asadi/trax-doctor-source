@@ -1,0 +1,100 @@
+# ── Python ──────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# ── Environments ───────────────────────────────────────────────────────
+.env
+.venv/
+venv/
+
+# ── Editor / IDE ───────────────────────────────────────────────────────
+.idea/
+.vscode/
+.history/
+*.swp
+*.swo
+
+# ── macOS ──────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# ── Source material — never track session data or audio/MIDI assets ────
+# Producer .als sessions and audio/MIDI files are runtime inputs/outputs,
+# not version-controlled artifacts. If a future test fixture genuinely
+# needs to ship a small .mid (e.g. golden-master for a generator), add an
+# explicit exception like `!tests/fixtures/**/*.mid` below this block.
+*.als
+*.alc
+*.adv
+*.wav
+*.mp3
+*.flac
+*.aif
+*.aiff
+*.ogg
+*.m4a
+*.mid
+*.midi
+
+# ── Phase 2 extraction cache (outside repo, blocked in depth) ──────────
+# The cache lives at ~/trax-doctor-extraction-cache/. These patterns
+# block accidental placement of the cache anywhere inside the repo.
+/trax-doctor-extraction-cache/
+trax-doctor-extraction-cache/
+extraction-cache/
+
+# ── Knowledge base artifacts users shouldn't have to regenerate ────────
+# `knowledge_base/` itself IS committed — that's the shipped pattern data.
+# But the raw per-file DuckDB output and source-attribution logs that
+# contain personally-identifiable filenames stay out of git.
+knowledge_base/_raw/
+knowledge_base/_logs/
+
+# ── Calibration outputs (Phase 2A.1.4 melody tuning) ───────────────────
+# Generated MIDI files for Taha's listening calibration. Re-runnable
+# via `python -m generators.tests.smoke_melody`.
+calibration_outputs/
+
+# ── Next.js / Node ─────────────────────────────────────────────────────
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+
+# ── Logs ───────────────────────────────────────────────────────────────
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ── Sentry ─────────────────────────────────────────────────────────────
+.sentryclirc
+
+# ── Local secrets ──────────────────────────────────────────────────────
+*.pem
+.cursor/
+.claude/
+
+.env*
+!.env.example
+node_modules
+local-inputs/
+__pycache__/
+*.tsbuildinfo

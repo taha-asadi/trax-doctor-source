@@ -1,0 +1,124 @@
+/* BuddyActions — three-button row directly below THE BIG THING. */
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.button {
+  appearance: none;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-medium);
+  border-radius: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--bg-glass-strong);
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sub {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.01em;
+}
+
+/* Subtle accent-rail per button so the row reads as a deliberate set,
+   not three identical chips. */
+.tellMeMore:hover:not(:disabled) {
+  border-color: rgba(0, 240, 255, 0.5);
+}
+.askAnything:hover:not(:disabled) {
+  border-color: rgba(157, 78, 221, 0.5);
+}
+.adaptTemplate:hover:not(:disabled) {
+  border-color: rgba(255, 182, 39, 0.5);
+}
+
+/* When Tell Me More is in the "Collapse" state, the button visually
+   marks itself as the active toggle — cyan accent stays on without
+   needing hover. Signals "expansion is showing, click to hide". */
+.tellMeMoreOpen {
+  background: rgba(0, 240, 255, 0.06);
+  border-color: rgba(0, 240, 255, 0.45);
+}
+
+.tellMeMoreOpen:hover:not(:disabled) {
+  background: rgba(0, 240, 255, 0.1);
+  border-color: rgba(0, 240, 255, 0.65);
+}
+
+.studioBadge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 182, 39, 0.08);
+  border: 1px solid rgba(255, 182, 39, 0.3);
+  color: var(--amber);
+  margin-left: 4px;
+}
+
+/* When the whole row is disabled (verdict not yet rendered), apply a
+   gentle wave-pulse so it reads as "waiting" not "broken". */
+.disabledRow {
+  animation: actionsBreath 2.4s ease-in-out infinite;
+}
+
+@keyframes actionsBreath {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disabledRow {
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .button {
+    padding: 14px 16px;
+  }
+}

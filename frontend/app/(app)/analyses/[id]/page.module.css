@@ -1,0 +1,38 @@
+/* /analyses/[id] — Buddy page layout (Phase 5.2). Page-level
+   container only; all visual treatment lives in the LiveBuddyView
+   component tree. */
+
+.page {
+  min-height: calc(100vh - 73px);
+  padding: 40px 24px 96px;
+  position: relative;
+  z-index: 2;
+}
+
+.container {
+  /* Mobile / tablet: 880px — single column, comfortable reading. */
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Desktop two-column layout (LiveBuddyView .layoutGrid kicks in at
+   the same breakpoint) needs more horizontal space so the LEFT
+   verdict block and the RIGHT chat both feel deliberate. 1240px
+   gives a ~720/480 split with comfortable gutters. */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1240px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 32px 16px 64px;
+  }
+  .container {
+    gap: 18px;
+  }
+}

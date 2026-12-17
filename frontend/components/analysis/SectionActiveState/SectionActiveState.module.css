@@ -1,0 +1,132 @@
+/* SectionActiveState — the shared "we're computing this right now"
+   chrome that replaces gray skeleton bars in every analysis section.
+   Mounted only when the section is in its ACTIVE state; sections that
+   are HIDDEN don't render anything (gated at the page level). */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 22px;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 240, 255, 0.05),
+    rgba(157, 78, 221, 0.05)
+  );
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  animation: sectionFadeIn 0.45s ease-out;
+}
+
+@keyframes sectionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.body {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.copy {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+/* ── Quantusphere atom — speed override for loading context ─────── */
+/*
+   The brand logo defaults to a 9s rotation (ambient feel). In an
+   ACTIVE-state context we want ~3.5s — fast enough to read as actively
+   working, slow enough to feel deliberate. We target the qs-rings
+   class that the logo applies (via :global since CSS Modules scope
+   our own classes only).
+*/
+.logoWrap {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+}
+
+.logoWrap :global(.qs-rings) {
+  animation-duration: 3.5s !important;
+}
+
+/* ── Live diagnosis prose (Prescription section during AI step) ─── */
+
+.proseWrap {
+  border-top: 1px dashed rgba(0, 240, 255, 0.2);
+  padding-top: 14px;
+}
+
+.prose {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 240px;
+  overflow: auto;
+}
+
+.cursor {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
+  animation: cursorBlink 0.9s steps(2, jump-none) infinite;
+}
+
+@keyframes cursorBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor,
+  .section {
+    animation: none;
+  }
+  .logoWrap :global(.qs-rings) {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .section {
+    padding: 22px 18px;
+  }
+
+  .copy {
+    font-size: 16px;
+  }
+}

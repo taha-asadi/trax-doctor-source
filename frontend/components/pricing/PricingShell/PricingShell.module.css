@@ -1,0 +1,17 @@
+/* PricingShell — orchestrator for /pricing. Stacks the four major
+   sections (hero, tier cards, comparison table, FAQ) with generous
+   vertical breathing room between them. */
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  padding: 64px 0 96px;
+}
+
+@media (max-width: 720px) {
+  .shell {
+    gap: 56px;
+    padding: 40px 0 64px;
+  }
+}

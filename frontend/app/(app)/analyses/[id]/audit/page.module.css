@@ -1,0 +1,128 @@
+/* /analyses/[id]/audit — Technical Audit dashboard layout. Houses the
+   Phase 4 stack (Hero + DimensionGrid + ReferenceComparison + Strengths
+   + DoctorsPrescription) plus the back-link to the Buddy view at the
+   top. */
+
+.page {
+  min-height: calc(100vh - 73px);
+  padding: 40px 24px 96px;
+  position: relative;
+  z-index: 2;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Back-link nav: "← Back to TRAX" + "TECHNICAL AUDIT" eyebrow ─── */
+
+.backNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 4px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--text-body);
+  text-decoration: none;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-glass);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.backLink:hover {
+  border-color: rgba(0, 240, 255, 0.35);
+  color: var(--text-primary);
+  background: var(--bg-glass-strong);
+}
+
+.backEyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+@media (max-width: 560px) {
+  .backNav {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* Audio-path banner — appears only when analysis_source==='audio'. */
+.audioBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 22px;
+  background: rgba(255, 182, 39, 0.04);
+  border: 1px solid rgba(255, 182, 39, 0.2);
+  border-radius: 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.audioBannerLeft strong {
+  color: var(--amber);
+  margin-right: 2px;
+}
+
+.audioBannerLeft code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.audioBannerLink {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-medium);
+  border-radius: 999px;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.audioBannerLink:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+/* Phase 4 — debug-JSON callouts and "coming next" banner removed.
+   The dashboard is composed of real sections now. */
+
+@media (max-width: 720px) {
+  .page {
+    padding: 24px 16px 80px;
+  }
+  .audioBanner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

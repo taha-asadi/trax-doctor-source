@@ -1,0 +1,241 @@
+/* StrengthsPanel — three-column "what's working" grid. */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+}
+
+.headLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+}
+
+.headTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.empty {
+  font-size: 15px;
+  color: var(--text-body);
+  line-height: 1.6;
+  padding: 20px;
+  background: var(--bg-glass);
+  border: 1px dashed var(--border-medium);
+  border-radius: 14px;
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-glass);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.accent_mint {
+  border-color: rgba(0, 245, 160, 0.25);
+  background: rgba(0, 245, 160, 0.04);
+}
+
+.accent_violet {
+  border-color: rgba(157, 78, 221, 0.25);
+  background: rgba(157, 78, 221, 0.04);
+}
+
+.accent_cyan {
+  border-color: rgba(0, 240, 255, 0.25);
+  background: rgba(0, 240, 255, 0.04);
+}
+
+.cardHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cardLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.accent_mint .cardLabel {
+  color: var(--mint);
+}
+
+.accent_violet .cardLabel {
+  color: var(--violet);
+}
+
+.accent_cyan .cardLabel {
+  color: var(--cyan);
+}
+
+.cardSub {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  line-height: 1.5;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+.bullet {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 50%;
+}
+
+.accent_mint .bullet {
+  background: var(--mint);
+  box-shadow: 0 0 6px var(--mint);
+}
+
+.accent_violet .bullet {
+  background: var(--violet);
+  box-shadow: 0 0 6px var(--violet);
+}
+
+.accent_cyan .bullet {
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
+}
+
+/* Doctor's notes structured list — the LLM-curated strength items,
+   one per <li> with title + detail + evidence_tracks chips. */
+.structuredList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Empty-state copy for each card. Cards never disappear — they show
+   educational copy here so the producer learns what each card type
+   represents and why it's empty for this upload. Body color (not
+   tertiary) so it reads as informative copy, not "error text". */
+.cardEmpty {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-body);
+  margin: 0;
+  padding: 4px 0;
+}
+
+/* Structured strength item — title + detail + evidence chips.
+   Cyan left rail per item to set it apart from card chrome. */
+.strengthItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0 10px 14px;
+  border-left: 2px solid rgba(0, 240, 255, 0.4);
+  list-style: none;
+}
+
+.strengthItem + .strengthItem {
+  margin-top: 12px;
+}
+
+.strengthTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.strengthDetail {
+  font-size: 15px;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.evidenceRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.evidenceLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.evidenceChips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.evidenceChip {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  color: var(--cyan);
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor,
+  .proseLayer,
+  .structuredLayer {
+    animation: none;
+    transition: none;
+  }
+}

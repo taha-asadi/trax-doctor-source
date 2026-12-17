@@ -1,0 +1,41 @@
+/* AuthDoctor — CSS ported from quantusphere-auth-account.html lines 270-294. */
+
+.wrap {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 24px;
+  position: relative;
+}
+
+.wrap svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wrap::after {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.08), transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+  animation: authGlowPulse 4s ease-in-out infinite;
+}
+
+@keyframes authGlowPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,20 @@
+fastapi
+uvicorn[standard]
+anthropic
+python-multipart
+python-dotenv
+numpy
+pydub
+mutagen
+defusedxml
+slowapi
+pyloudnorm
+scipy
+# Phase 2A.3 — audio analysis pipeline (.wav/.mp3/.flac)
+# Deploy note: MP3 loading uses audioread, which requires ffmpeg installed
+# at the system level. WAV + FLAC work natively via soundfile (no ffmpeg
+# needed). If ffmpeg is absent, MP3 uploads surface a clean error from
+# audio_analysis.audio_loader rather than crashing.
+librosa>=0.10
+soundfile
+audioread

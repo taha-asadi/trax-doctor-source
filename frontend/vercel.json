@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "next build",
+  "regions": ["iad1"],
+  "functions": {
+    "app/api/analyses/route.ts": {
+      "_comment": "Sized to outlast the FastAPI /analyze pipeline. Complex .als projects can take 80-120s of Claude wall time; 240s leaves headroom. Vercel Pro max is 300s; don't exceed that without checking the plan tier.",
+      "maxDuration": 240
+    },
+    "app/api/analyses/[id]/route.ts": {
+      "maxDuration": 60
+    },
+    "app/api/stripe/webhook/route.ts": {
+      "maxDuration": 30
+    }
+  }
+}

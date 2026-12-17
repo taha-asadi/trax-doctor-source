@@ -1,0 +1,82 @@
+/* DimensionGrid — 3 columns desktop, 2 tablet, 1 mobile. */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Skeleton card — same chrome as DimensionCard but content swapped for
+   qs-skeleton blocks. Accent class carries through so the top gradient
+   bar still keys to the dimension's brand colour. */
+.skel {
+  position: relative;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.skel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.5;
+}
+
+.skelHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.skelIcon {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 8px;
+  flex-shrink: 0;
+  min-width: 32px;
+}
+
+.skelLabel {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--text-tertiary);
+}
+
+.accent_cyan {
+  --accent: var(--cyan);
+}
+.accent_violet {
+  --accent: var(--violet);
+}
+.accent_pink {
+  --accent: var(--pink);
+}
+.accent_mint {
+  --accent: var(--mint);
+}
+.accent_amber {
+  --accent: var(--amber);
+}

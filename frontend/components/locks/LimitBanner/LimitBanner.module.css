@@ -1,0 +1,109 @@
+/* LimitBanner — full-width amber-accented banner for hard limits
+   (chat cap, monthly analysis cap). Sits above the input/upload zone
+   so the producer sees the constraint + the upgrade path together. */
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 20px;
+  background: rgba(255, 182, 39, 0.06);
+  border: 1px solid rgba(255, 182, 39, 0.3);
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-body);
+  animation: bannerIn 0.3s ease-out;
+}
+
+@keyframes bannerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.body {
+  flex: 1;
+}
+
+.headline {
+  color: var(--amber);
+  font-weight: 500;
+  margin-right: 2px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.dismiss {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--text-tertiary);
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.dismiss:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.upgrade {
+  appearance: none;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  color: #0a0a14;
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font: inherit;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 16px rgba(0, 240, 255, 0.22);
+}
+
+.upgrade:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(0, 240, 255, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

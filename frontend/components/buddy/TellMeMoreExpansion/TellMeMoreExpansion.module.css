@@ -1,0 +1,142 @@
+/* TellMeMoreExpansion — visually merges with TheBigThing above it.
+   Same glass background, same cyan left rail (continuous through to
+   the bottom), no top border-radius so the two pieces look like one
+   container. Quick Win + Honest Take render as inline rows with
+   accent eyebrows + body text, not separate cards. */
+
+.section {
+  position: relative;
+  padding: 8px 36px 32px 40px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 240, 255, 0.06),
+    rgba(157, 78, 221, 0.04)
+  );
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  border-top: 0;
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: expansionIn 0.45s ease-out;
+  overflow: hidden;
+}
+
+/* Continue the cyan→violet left rail from TheBigThing. Same width +
+   position so the eye reads it as one continuous line. */
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 16px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(180deg, var(--violet), var(--cyan));
+  box-shadow: 0 0 12px rgba(157, 78, 221, 0.3);
+}
+
+@keyframes expansionIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 800px;
+  }
+}
+
+/* ── Error state ─────────────────────────────────────────────── */
+
+.errorState {
+  background: rgba(255, 0, 110, 0.04);
+  border-color: rgba(255, 0, 110, 0.25);
+  padding: 16px 20px;
+}
+
+.errorCopy {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+/* ── Loading row ─────────────────────────────────────────────── */
+
+.loadingRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+}
+
+.atomWrap {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+}
+
+.atomWrap :global(.qs-rings) {
+  animation-duration: 3.5s !important;
+}
+
+.loadingCopy {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--text-body);
+  line-height: 1.4;
+}
+
+/* ── Quick Win / Honest Take rows ────────────────────────────── */
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.06);
+}
+
+.rowLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.accent_amber .rowLabel {
+  color: var(--amber);
+}
+
+.accent_violet .rowLabel {
+  color: var(--violet);
+}
+
+.rowBody {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  letter-spacing: -0.005em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 6px 22px 24px 26px;
+  }
+  .rowBody {
+    font-size: 16px;
+  }
+}

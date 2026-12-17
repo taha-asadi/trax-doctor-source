@@ -1,0 +1,352 @@
+/* RoadmapSection — prescribed actions stack. CSS aesthetic matches the
+   dashboard hero / dimension grid (glass cards, hover lift, severity
+   accents). */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.totalDelta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 8px 14px;
+  background: rgba(0, 245, 160, 0.06);
+  border: 1px solid rgba(0, 245, 160, 0.25);
+  border-radius: 12px;
+}
+
+.totalDeltaLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.totalDeltaValue {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: var(--mint);
+}
+
+.empty {
+  font-size: 15px;
+  color: var(--text-body);
+  line-height: 1.6;
+  padding: 20px;
+  background: var(--bg-glass);
+  border: 1px dashed var(--border-medium);
+  border-radius: 14px;
+  margin: 0;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Single card. */
+.card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  overflow: hidden;
+  transition:
+    border-color 0.25s var(--ease-out-quart),
+    background 0.25s var(--ease-out-quart);
+}
+
+.card:hover {
+  background: var(--bg-glass-strong);
+  border-color: var(--border-medium);
+}
+
+/* Severity accents — semantic. */
+.impact_critical {
+  border-left: 3px solid var(--pink);
+}
+.impact_high {
+  border-left: 3px solid var(--amber);
+}
+.impact_medium {
+  border-left: 3px solid var(--cyan);
+}
+.impact_low {
+  border-left: 3px solid var(--mint);
+}
+
+.cardHead {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.priorityChip {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.priorityNum {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.cardHeadMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.impactBadge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.impact_critical .impactBadge {
+  color: var(--pink);
+  background: rgba(255, 0, 110, 0.08);
+  border: 1px solid rgba(255, 0, 110, 0.3);
+}
+.impact_high .impactBadge {
+  color: var(--amber);
+  background: rgba(255, 182, 39, 0.08);
+  border: 1px solid rgba(255, 182, 39, 0.3);
+}
+.impact_medium .impactBadge {
+  color: var(--cyan);
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+.impact_low .impactBadge {
+  color: var(--mint);
+  background: rgba(0, 245, 160, 0.08);
+  border: 1px solid rgba(0, 245, 160, 0.3);
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.05em;
+}
+
+.metaItem {
+  color: var(--text-secondary);
+}
+
+.metaDot {
+  color: var(--text-tertiary);
+  opacity: 0.6;
+}
+
+.scoreDelta {
+  color: var(--mint);
+}
+
+.chev {
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  transition: transform 0.2s ease;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+}
+
+.chev svg {
+  width: 18px;
+  height: 18px;
+}
+
+.chevOpen {
+  transform: rotate(180deg);
+}
+
+/* Expanded body. */
+.body {
+  padding: 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 16px;
+}
+
+.bodyBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bodyLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.bodyText {
+  font-size: 15px;
+  color: var(--text-body);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.trackList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.trackChip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-soft);
+  color: var(--text-secondary);
+}
+
+.assetList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.assetChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(157, 78, 221, 0.06);
+  border: 1px solid rgba(157, 78, 221, 0.25);
+  color: var(--violet);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.lockIcon {
+  display: inline-flex;
+  width: 12px;
+  height: 12px;
+}
+
+.lockIcon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.assetNote {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+
+.confidenceNote {
+  font-size: 12px;
+  color: var(--amber);
+  padding: 10px 14px;
+  background: rgba(255, 182, 39, 0.04);
+  border: 1px solid rgba(255, 182, 39, 0.2);
+  border-radius: 10px;
+}
+
+.confidenceNote strong {
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .cardHead {
+    padding: 14px 16px;
+  }
+  .body {
+    padding: 0 16px 16px;
+  }
+  .priorityChip {
+    width: 30px;
+    height: 30px;
+  }
+  .priorityNum {
+    font-size: 14px;
+  }
+}

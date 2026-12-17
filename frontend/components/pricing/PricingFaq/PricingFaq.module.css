@@ -1,0 +1,102 @@
+/* PricingFaq — six-question accordion using native details/summary. */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 720px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+.headTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(28px, 3.5vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.item:has(details[open]) {
+  border-color: rgba(0, 240, 255, 0.32);
+  background: var(--bg-glass-strong);
+}
+
+/* Native disclosure widget — accessible by default, keyboard navigable,
+   screen-reader friendly. We restyle summary so it doesn't show the
+   default triangle marker. */
+.item details {
+  padding: 0;
+}
+
+.item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.item summary::-webkit-details-marker {
+  display: none;
+}
+
+.q {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.toggleIcon {
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.item details[open] .toggleIcon {
+  transform: rotate(180deg);
+  color: var(--cyan);
+}
+
+.a {
+  margin: 0;
+  padding: 0 22px 20px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-body);
+  max-width: 760px;
+}

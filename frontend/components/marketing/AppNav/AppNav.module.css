@@ -1,0 +1,119 @@
+/* AppNav — visually consistent with MarketingNav / AuthNav.
+   Sticky, blurred, with full text-link nav on the right. */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(5, 7, 20, 0.7);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.logoMark {
+  flex-shrink: 0;
+}
+
+.logoText {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border-medium);
+  margin: 0 16px;
+}
+
+.product {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.product em {
+  font-style: italic;
+  color: var(--cyan);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.link {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--text-primary);
+}
+
+.avatarLink {
+  display: inline-flex;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  outline: none;
+}
+
+.avatarLink:hover {
+  transform: translateY(-1px);
+}
+
+.avatarLink:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .inner {
+    padding: 14px 16px;
+  }
+  .divider,
+  .product {
+    display: none;
+  }
+  .right {
+    gap: 12px;
+  }
+  .right .link {
+    font-size: 12px;
+  }
+  .logoText {
+    font-size: 17px;
+  }
+}

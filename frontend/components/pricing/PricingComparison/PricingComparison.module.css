@@ -1,0 +1,190 @@
+/* PricingComparison — side-by-side table on desktop, per-tier
+   stacked lists on mobile/tablet. */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 720px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.headTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(28px, 3.5vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+/* ── Desktop side-by-side ──────────────────────────────────── */
+
+.tableWrap {
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--bg-glass);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-display);
+}
+
+.table thead th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  text-align: left;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--bg-glass-strong);
+}
+
+.tierHead {
+  text-align: center !important;
+}
+
+.featureHead {
+  width: 38%;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--border-soft);
+  transition: background 0.15s ease;
+}
+
+.table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.featureCell {
+  padding: 16px 20px;
+  font-size: 15px;
+  color: var(--text-body);
+  letter-spacing: -0.005em;
+}
+
+.valueCell {
+  padding: 16px 20px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+/* Pro column gets a subtle cyan-tinted background so it visually
+   matches the "most popular" highlight on the tier cards above. */
+.proCol {
+  background: rgba(0, 240, 255, 0.04);
+}
+
+.textValue {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.iconCheck {
+  color: var(--mint);
+  display: inline-block;
+}
+
+.iconCross {
+  color: var(--text-muted);
+  display: inline-block;
+}
+
+@media (max-width: 1023.98px) {
+  .tableWrap {
+    display: none;
+  }
+}
+
+/* ── Mobile stacked per-tier lists ─────────────────────────── */
+
+.stacked {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 1023.98px) {
+  .stacked {
+    display: flex;
+  }
+}
+
+.tierBlock {
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 24px;
+  background: var(--bg-glass);
+}
+
+.tierBlockHead {
+  margin: 0 0 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.tierList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tierItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+
+.itemValue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  flex-shrink: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+}
+
+.itemLabel {
+  flex: 1;
+}
+
+.itemOff {
+  opacity: 0.5;
+}

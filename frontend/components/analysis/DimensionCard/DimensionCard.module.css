@@ -1,0 +1,179 @@
+/* DimensionCard — one score card in the dashboard grid.
+   Visual reference: trax-doctor-mockup.html lines 1841-1907 (.score-card),
+   adapted to backend dimension names and our Quantusphere accent system. */
+
+.card {
+  position: relative;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  transition:
+    transform 0.25s var(--ease-out-quart),
+    border-color 0.25s var(--ease-out-quart),
+    background 0.25s var(--ease-out-quart);
+  cursor: help;
+}
+
+.card::before {
+  /* Subtle accent glow on the top edge — keys each card to its color. */
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.5;
+}
+
+.card:hover {
+  background: var(--bg-glass-strong);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.label {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.score {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.value {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(180deg, var(--text-primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.max {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.bar {
+  width: 100%;
+  height: 4px;
+  background: var(--bg-glass-strong);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.barFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent), white 20%));
+  border-radius: 999px;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent), transparent 60%);
+  transition: width 0.6s var(--ease-out-quart);
+}
+
+/* Complexity state badge — color-neutral per Phase 4A decision. The
+   state is contextual, not a verdict; ABOVE/AT/BELOW each get a
+   distinct hue but none read as 'good' or 'bad'. */
+.stateBadge {
+  margin-top: 4px;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+.stateAbove {
+  color: var(--cyan);
+  background: rgba(0, 240, 255, 0.08);
+  border-color: rgba(0, 240, 255, 0.3);
+}
+
+.stateAt {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border-medium);
+}
+
+.stateBelow {
+  color: var(--violet);
+  background: rgba(157, 78, 221, 0.08);
+  border-color: rgba(157, 78, 221, 0.3);
+}
+
+/* Reserved space for the Phase 4B producer-language summary. Empty in
+   Phase 4A; kept so card height doesn't reflow when the prose lands. */
+.summarySlot {
+  min-height: 14px;
+}
+
+/* Per-card accent (CSS variable picked up by .card::before, .icon, .value,
+   .barFill). Six colors so producers can scan by shape + hue.
+
+   Phase 4A palette decision:
+     arrangement   → cyan
+     harmony       → violet
+     groove        → mint
+     completion    → cyan (second)
+     complexity    → amber
+     mix           → pink
+   Card colors are assigned by DimensionGrid, not the dimension itself,
+   so future re-ordering doesn't break the visual rhythm. */
+
+.accent_cyan {
+  --accent: var(--cyan);
+}
+.accent_violet {
+  --accent: var(--violet);
+}
+.accent_pink {
+  --accent: var(--pink);
+}
+.accent_mint {
+  --accent: var(--mint);
+}
+.accent_amber {
+  --accent: var(--amber);
+}

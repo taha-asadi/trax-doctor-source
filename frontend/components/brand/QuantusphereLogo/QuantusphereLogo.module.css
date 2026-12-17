@@ -1,0 +1,87 @@
+/* QuantusphereLogo — the 3-ellipse mark. CSS ported verbatim from
+   docs/handoff/mockups/quantusphere-landing.html lines 167-194 and 304-321. */
+
+.wrap {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-block;
+  transition: filter 0.4s var(--ease-out-expo);
+}
+
+.wrap svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+/* Drop shadow variants — small for nav, big for intro. */
+.glow_subtle {
+  filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.3));
+}
+
+.glow_strong {
+  filter: drop-shadow(0 0 40px rgba(0, 240, 255, 0.4))
+    drop-shadow(0 0 80px rgba(157, 78, 221, 0.25));
+}
+
+/* Spinning ring group. Uses transform-box: view-box so the rotation
+   origin stays at the SVG center regardless of wrapper size. */
+.rings {
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+}
+
+.spin .rings {
+  animation: qsSpin 9s linear infinite;
+}
+
+.ellipse {
+  animation: qsBreathe 4s ease-in-out infinite;
+}
+
+.core {
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+  animation: qsCorePulse 3s ease-in-out infinite;
+}
+
+@keyframes qsSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes qsBreathe {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes qsCorePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.9;
+  }
+}
+
+/* Respect prefers-reduced-motion: stop the spin + breathing animations. */
+@media (prefers-reduced-motion: reduce) {
+  .spin .rings,
+  .ellipse,
+  .core {
+    animation: none;
+  }
+}

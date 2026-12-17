@@ -1,0 +1,226 @@
+/* LiveBuddyView — page-level layout. Two-column on desktop, stacked
+   on tablet/mobile. Individual components own their own styles; this
+   file orchestrates how they sit relative to each other. */
+
+/* ── Two-column grid (desktop) / stacked (mobile) ───────────────── */
+/*
+   Mobile / tablet < 1024px:
+     Single column, each child stacks. Same behavior as the
+     pre-5.2-polish layout (verdict → expansion → actions → audit
+     link → chat at the bottom).
+   Desktop ≥ 1024px:
+     LEFT column (60%): TheBigThing + TellMeMoreExpansion +
+       BuddyActions + audit link + error banner.
+     RIGHT column (40%): ChatInterface, sticky to viewport, fills
+       viewport height minus the AnalysisHeader.
+*/
+/*
+   Mobile / tablet (<1024px) — single-column block layout. Each child
+   sits below the previous one with a 22px gap. Same behavior as the
+   pre-polish stack.
+   Desktop (≥1024px) — flex row, top-aligned. Switched away from CSS
+   Grid because grid + position:sticky + min-height on the chat
+   section was producing inconsistent top alignment between the
+   columns (the right column was rendering with a visible top gap
+   before the "ASK TRAX" eyebrow). Plain flex with align-items:
+   flex-start removes the ambiguity.
+*/
+.layoutGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+  margin: 0;
+}
+
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .layoutGrid {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .leftCol {
+    flex: 1.5 1 0;
+    align-self: flex-start;
+  }
+
+  .rightCol {
+    flex: 1 1 0;
+    align-self: flex-start;
+    position: sticky;
+    top: 24px;
+    /* The chat container fills this exact height. Eyebrow sits at the
+       top edge (modulo the chat section's own top padding) so it lines
+       up with THE BIG THING's eyebrow on the left. */
+    height: calc(100vh - 48px);
+  }
+
+  /* Expanded mode — chat takes priority. Set by LiveBuddyView when the
+     producer clicks the expand toggle. ~30/70 split per spec. */
+  .layoutGrid.expanded .leftCol {
+    flex: 1 1 0;
+  }
+  .layoutGrid.expanded .rightCol {
+    flex: 2.33 1 0;
+  }
+}
+
+/* Phase 5.5 — free-tier action row fallback. Tell Me More is locked
+   (LockedButton component), Ask Anything and Adapt to a Template
+   stay as regular buttons to keep the three-slot rhythm. */
+.actionsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .actionsRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.askAnythingFallback {
+  appearance: none;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-medium);
+  border-radius: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.askAnythingFallback:hover {
+  background: var(--bg-glass-strong);
+  border-color: rgba(157, 78, 221, 0.5);
+  transform: translateY(-1px);
+}
+
+.askAnythingFallback > span:first-child {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.askAnythingSub {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.01em;
+}
+
+.studioInlineBadge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 182, 39, 0.08);
+  border: 1px solid rgba(255, 182, 39, 0.3);
+  color: var(--amber);
+  margin-left: 4px;
+}
+
+.auditLinkWrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.auditLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-glass);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.auditLink:hover {
+  color: var(--cyan);
+  border-color: rgba(0, 240, 255, 0.35);
+  background: var(--bg-glass-strong);
+}
+
+/* Phase 5.4.2 — free-tier variant: the link routes to the audit
+   paywall page. Visual treatment marks it as gated without forcing
+   a modal interception — keeps the keyboard / right-click affordance
+   for power users who want to bookmark or know what the gate looks
+   like. */
+.auditLinkLocked {
+  border-color: rgba(0, 240, 255, 0.35);
+  background: rgba(0, 240, 255, 0.04);
+}
+
+.auditLinkLocked:hover {
+  border-color: rgba(0, 240, 255, 0.55);
+  background: rgba(0, 240, 255, 0.07);
+}
+
+.auditLockIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 240, 255, 0.16),
+    rgba(157, 78, 221, 0.12)
+  );
+  color: var(--cyan);
+}
+
+.errorBanner {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  padding: 16px 20px;
+  background: rgba(255, 0, 110, 0.04);
+  border: 1px solid rgba(255, 0, 110, 0.25);
+  border-radius: 14px;
+}
+
+.errorBanner strong {
+  color: var(--pink);
+  display: block;
+  margin-bottom: 4px;
+}

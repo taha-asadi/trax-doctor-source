@@ -1,0 +1,111 @@
+/* ScoreOrb — CSS ported from quantusphere-landing.html lines 925-973.
+   Plus HANDOFF §"Score Orb Ring Rotation": 40s / 55s reverse / 70s. */
+
+.orb {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* start arc at 12 o'clock */
+}
+
+.bgRing {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.04);
+  stroke-width: 1;
+}
+
+.fillRing {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transform-origin: 140px 140px;
+  transform-box: view-box;
+}
+
+.outer {
+  filter: drop-shadow(0 0 6px #00f0ff);
+}
+.middle {
+  filter: drop-shadow(0 0 4px #9d4edd);
+}
+.inner {
+  filter: drop-shadow(0 0 3px #ff006e);
+}
+
+.rotating .outer {
+  animation: orbRotate 40s linear infinite;
+}
+.rotating .middle {
+  animation: orbRotate 55s linear infinite reverse;
+}
+.rotating .inner {
+  animation: orbRotate 70s linear infinite;
+}
+
+@keyframes orbRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.genre {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+}
+
+.score {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 88px;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  background: linear-gradient(180deg, var(--text-primary), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.max {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin-top: -6px;
+}
+
+.verdict {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotating .outer,
+  .rotating .middle,
+  .rotating .inner {
+    animation: none;
+  }
+}

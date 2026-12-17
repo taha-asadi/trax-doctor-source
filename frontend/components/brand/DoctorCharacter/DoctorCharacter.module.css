@@ -1,0 +1,95 @@
+/* DoctorCharacter — outer wrapper. The SVG itself is fluid; the wrapper
+ * adds the gentle floating motion + state-aware tonal tweaks. Most of
+ * the character's "life" lives inside the SVG as <animate> elements; we
+ * only orchestrate top-level bob + per-state pace here. */
+
+.wrap {
+  display: inline-block;
+  position: relative;
+  animation: doctorFloat 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+@keyframes doctorFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* State-specific tone — these classes are added to .wrap by the
+ * component. They tweak filter/opacity, not the SVG geometry. */
+
+.state_idle {
+  /* Default. Gentle cyan glow halo from the SVG internals — nothing
+   * extra needed here. */
+}
+
+.state_working {
+  /* Slightly more energetic float, brighter glow. */
+  animation-duration: 3s;
+  filter: drop-shadow(0 0 24px rgba(0, 240, 255, 0.25));
+}
+
+.state_presenting {
+  /* Slower, calm bob — like the character is gesturing at the
+   * prescription pad. */
+  animation-duration: 5s;
+  filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.2));
+}
+
+.state_puzzled {
+  /* Erratic, slightly off-rhythm bob — conveys confusion. */
+  animation: doctorFloatPuzzled 3.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 24px rgba(255, 182, 39, 0.3));
+}
+
+@keyframes doctorFloatPuzzled {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  25% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-0.5deg);
+  }
+  75% {
+    transform: translateY(-7px) rotate(0.5deg);
+  }
+}
+
+.state_concerned {
+  /* Slower, droopier bob. Pink halo. */
+  animation-duration: 5s;
+  filter: drop-shadow(0 0 24px rgba(255, 0, 110, 0.25));
+}
+
+.state_sheepish {
+  /* Light, bouncy. Cyan halo. */
+  animation-duration: 3.5s;
+  filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.25));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap,
+  .state_idle,
+  .state_working,
+  .state_presenting,
+  .state_puzzled,
+  .state_concerned,
+  .state_sheepish {
+    animation: none;
+  }
+}

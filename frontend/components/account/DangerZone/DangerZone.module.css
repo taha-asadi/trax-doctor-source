@@ -1,0 +1,170 @@
+/* DangerZone — CSS ported from quantusphere-auth-account.html lines 946-985. */
+
+.zone {
+  margin-top: 64px;
+  padding: 32px;
+  background: rgba(255, 0, 110, 0.03);
+  border: 1px solid rgba(255, 0, 110, 0.15);
+  border-radius: 18px;
+}
+
+.zone h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--pink);
+  margin: 0 0 8px;
+}
+
+.zone p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0 0 20px;
+  line-height: 1.6;
+}
+
+.btn {
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid rgba(255, 0, 110, 0.4);
+  border-radius: 999px;
+  color: var(--pink);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background: rgba(255, 0, 110, 0.1);
+  border-color: var(--pink);
+}
+
+/* Confirmation dialog. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: dzBackdropIn 0.2s ease-out;
+}
+
+@keyframes dzBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dialog {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(180deg, var(--bg-elevated), var(--bg-surface));
+  border: 1px solid rgba(255, 0, 110, 0.3);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+  animation: dzDialogIn 0.3s var(--ease-out-quart);
+}
+
+@keyframes dzDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dialogTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  color: var(--pink);
+  margin: 0 0 12px;
+}
+
+.dialogBody {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0 0 14px;
+  line-height: 1.6;
+}
+
+.dialogBody strong {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.confirmInput {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-medium);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 20px;
+}
+
+.confirmInput:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(255, 0, 110, 0.1);
+}
+
+.dialogActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.cancelBtn,
+.confirmBtn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancelBtn {
+  background: transparent;
+  border: 1px solid var(--border-medium);
+  color: var(--text-secondary);
+}
+
+.cancelBtn:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.confirmBtn {
+  background: var(--pink);
+  border: none;
+  color: var(--text-primary);
+}
+
+.confirmBtn:hover:not(:disabled) {
+  box-shadow: 0 8px 20px rgba(255, 0, 110, 0.4);
+}
+
+.cancelBtn:disabled,
+.confirmBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

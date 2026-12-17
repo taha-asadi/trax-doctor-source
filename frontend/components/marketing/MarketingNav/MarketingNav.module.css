@@ -1,0 +1,212 @@
+/* MarketingNav — CSS ported from quantusphere-landing.html lines 265-396.
+   The nav appears via navAppear with a 3s delay so it slides in just as
+   the IntroSequence is wrapping up its fly-to-nav. */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(5, 7, 20, 0.7);
+  border-bottom: 1px solid var(--border-soft);
+  opacity: 0;
+  animation: navAppear 1s var(--ease-out-expo) 3s forwards;
+}
+
+@keyframes navAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+/* The logo mark starts hidden — the IntroSequence flies its own 260px
+   logo into this spot, then sets logoReady to fade this in to take over. */
+.logoMark {
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}
+
+.logoReady {
+  opacity: 1;
+}
+
+.logoText {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border-medium);
+  margin: 0 16px;
+}
+
+.product {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.product em {
+  font-style: italic;
+  color: var(--cyan);
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.link {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  font-weight: 400;
+}
+
+.link:hover {
+  color: var(--text-primary);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.signIn {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 9px 16px;
+  transition: color 0.2s ease;
+}
+
+.signIn:hover {
+  color: var(--text-primary);
+}
+
+.cta {
+  padding: 9px 20px;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--bg-void);
+  cursor: pointer;
+  transition: all 0.25s var(--ease-out-quart);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px var(--cyan-glow);
+}
+
+/* Tablet — drop the center nav + sign-in, keep CTA. */
+@media (max-width: 1024px) {
+  .inner {
+    padding: 16px 20px;
+  }
+  .center {
+    display: none;
+  }
+  .signIn {
+    display: none;
+  }
+}
+
+/* Mobile — drop the divider + product wordmark, shrink the logo. */
+@media (max-width: 640px) {
+  .inner {
+    padding: 14px 16px;
+  }
+  .divider {
+    display: none;
+  }
+  .product {
+    display: none;
+  }
+  .logoText {
+    font-size: 17px;
+  }
+  .logoMark {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .right {
+    gap: 12px;
+  }
+  .right .link {
+    font-size: 12px;
+  }
+  .signIn {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+  .cta {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 375px) {
+  .inner {
+    padding: 12px 14px;
+  }
+  .logoText {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav {
+    animation: none;
+    opacity: 1;
+  }
+  .logoMark {
+    transition: none;
+  }
+}

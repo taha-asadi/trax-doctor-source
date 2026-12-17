@@ -1,0 +1,114 @@
+/* LandingHero — Phase 5.3 marketing hero. Left-aligned, generous
+   whitespace, dust-particle background from the page-level Starfield
+   bleeds through. */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 96px 0 80px;
+  max-width: 920px;
+}
+
+.preHeadline {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  /* Cyan→violet gradient text — same brand accent as THE BIG THING. */
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(40px, 6.5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.headlineLine {
+  display: block;
+}
+
+.subHeadline {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  color: var(--text-body);
+  max-width: 640px;
+}
+
+.ctaRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.primaryCta {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 28px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  color: #0a0a14;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow:
+    0 12px 32px rgba(0, 240, 255, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.primaryCta:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 16px 40px rgba(0, 240, 255, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+
+.secondaryCta {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--text-tertiary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.secondaryCta:hover {
+  color: var(--cyan);
+}
+
+.proof {
+  margin: 32px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-tertiary);
+  max-width: 620px;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding: 64px 0 56px;
+    gap: 18px;
+  }
+  .subHeadline {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,37 @@
+/* Starfield — CSS ported verbatim from
+   docs/handoff/mockups/quantusphere-landing.html lines 84-95. */
+
+.field {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: var(--cyan);
+  border-radius: 50%;
+  opacity: 0;
+  animation: twinkle 5s infinite cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: var(--star-opacity, 0.6);
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    animation: none;
+    opacity: var(--star-opacity, 0.4);
+    transform: scale(0.8);
+  }
+}

@@ -1,0 +1,380 @@
+/* ReferenceComparison — genre-fit ring + per-dimension percentile
+   bars. Built around the Phase 2A.2 ReferenceComparison.to_dict()
+   shape (overall_genre_fit + dimensions[] + growth_opportunities). */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+}
+
+.headLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+}
+
+.headTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.empty {
+  font-size: 15px;
+  color: var(--text-body);
+  line-height: 1.6;
+  padding: 20px;
+  background: var(--bg-glass);
+  border: 1px dashed var(--border-medium);
+  border-radius: 14px;
+  margin: 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* ── Ring ──────────────────────────────────────────────────────────── */
+.ringWrap {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+}
+
+.ringSvg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(0deg);
+}
+
+.ringBg {
+  opacity: 0.4;
+}
+
+.ringContent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ringLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.ringValue {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 48px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  background: linear-gradient(180deg, var(--text-primary), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 4px 0 2px;
+}
+
+.ringGenre {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ── Dimensions list ──────────────────────────────────────────────── */
+.dimensions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dimRow {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dimHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dimName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.dimIcon {
+  font-size: 14px;
+}
+
+.dimMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.signatureChip {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: var(--mint);
+  background: rgba(0, 245, 160, 0.06);
+  border: 1px solid rgba(0, 245, 160, 0.3);
+}
+
+.positionBadge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+.position_within_range .positionBadge {
+  color: var(--mint);
+  background: rgba(0, 245, 160, 0.06);
+  border-color: rgba(0, 245, 160, 0.3);
+}
+
+.position_above_range .positionBadge,
+.position_extreme_high .positionBadge {
+  color: var(--cyan);
+  background: rgba(0, 240, 255, 0.06);
+  border-color: rgba(0, 240, 255, 0.3);
+}
+
+.position_below_range .positionBadge,
+.position_extreme_low .positionBadge {
+  color: var(--violet);
+  background: rgba(157, 78, 221, 0.06);
+  border-color: rgba(157, 78, 221, 0.3);
+}
+
+/* ── Percentile scale ─────────────────────────────────────────────── */
+.scale {
+  position: relative;
+  height: 36px;
+  padding-top: 4px;
+}
+
+.normBand {
+  /* The genre's middle 50% — visualised as a translucent strip
+     between p25 and p75. Independent of user marker. */
+  position: absolute;
+  top: 12px;
+  left: 25%;
+  right: 25%;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 240, 255, 0.18),
+    rgba(157, 78, 221, 0.18)
+  );
+  border-radius: 999px;
+}
+
+.userMarker {
+  /* Marker pin where the user sits. */
+  position: absolute;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  border: 2px solid var(--bg-deep);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+.scaleTicks {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+
+.dimInsight {
+  font-size: 15px;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.dimSuggestion {
+  font-size: 14px;
+  color: var(--text-body);
+  background: var(--bg-glass-strong);
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.suggLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--cyan);
+  margin-right: 6px;
+}
+
+/* ── Low-sample note + prose lists ────────────────────────────────── */
+.lowSampleNote {
+  font-size: 14px;
+  color: var(--text-body);
+  padding: 12px 16px;
+  background: rgba(255, 182, 39, 0.04);
+  border: 1px solid rgba(255, 182, 39, 0.2);
+  border-radius: 10px;
+  line-height: 1.6;
+}
+
+.lowSampleNote strong {
+  color: var(--amber);
+}
+
+.lists {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.proseCard {
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-glass);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.accent_cyan {
+  border-color: rgba(0, 240, 255, 0.25);
+  background: rgba(0, 240, 255, 0.04);
+}
+
+.accent_mint {
+  border-color: rgba(0, 245, 160, 0.25);
+  background: rgba(0, 245, 160, 0.04);
+}
+
+.accent_amber {
+  border-color: rgba(255, 182, 39, 0.25);
+  background: rgba(255, 182, 39, 0.04);
+}
+
+.accent_violet {
+  border-color: rgba(157, 78, 221, 0.25);
+  background: rgba(157, 78, 221, 0.04);
+}
+
+.accent_pink {
+  border-color: rgba(255, 0, 110, 0.25);
+  background: rgba(255, 0, 110, 0.04);
+}
+
+.proseLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.accent_cyan .proseLabel {
+  color: var(--cyan);
+}
+
+.accent_mint .proseLabel {
+  color: var(--mint);
+}
+
+.accent_amber .proseLabel {
+  color: var(--amber);
+}
+
+.accent_violet .proseLabel {
+  color: var(--violet);
+}
+
+.accent_pink .proseLabel {
+  color: var(--pink);
+}
+
+.proseList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+.proseList li {
+  padding-left: 16px;
+  position: relative;
+}
+
+.proseList li::before {
+  content: '•';
+  position: absolute;
+  left: 4px;
+  color: var(--text-tertiary);
+}

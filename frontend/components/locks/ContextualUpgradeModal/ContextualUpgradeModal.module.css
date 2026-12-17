@@ -1,0 +1,229 @@
+/* ContextualUpgradeModal — single modal used by every lock surface.
+   Same chrome rhythm as the StudioWaitlistModal so the upsell flow
+   feels like one system rather than disparate one-offs. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: overlayFade 0.25s ease-out;
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 32, 0.96),
+    rgba(12, 12, 22, 0.96)
+  );
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  border-radius: 22px;
+  padding: 36px 32px 24px;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.5),
+    0 0 32px rgba(0, 240, 255, 0.1);
+  animation: modalIn 0.32s ease-out;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--text-tertiary);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 999px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.closeBtn:hover {
+  color: var(--text-primary);
+  background: var(--bg-glass);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin: 0 0 14px;
+}
+
+.body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-body);
+  margin: 0 0 18px;
+}
+
+.bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bullet {
+  position: relative;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.bullet::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  box-shadow: 0 0 6px rgba(0, 240, 255, 0.5);
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  background: rgba(0, 240, 255, 0.04);
+  border: 1px solid rgba(0, 240, 255, 0.18);
+  border-radius: 12px;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.cadence {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.dismiss {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border-medium);
+  color: var(--text-body);
+  border-radius: 12px;
+  padding: 11px 18px;
+  font: inherit;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.dismiss:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.upgrade {
+  appearance: none;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  color: #0a0a14;
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 22px;
+  font: inherit;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 20px rgba(0, 240, 255, 0.22);
+}
+
+.upgrade:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(0, 240, 255, 0.32);
+}
+
+@keyframes overlayFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .modal {
+    animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .modal {
+    padding: 28px 22px 20px;
+  }
+  .title {
+    font-size: 22px;
+  }
+  .actions {
+    flex-direction: column-reverse;
+  }
+  .upgrade,
+  .dismiss {
+    width: 100%;
+  }
+}

@@ -1,0 +1,157 @@
+/* DashboardHero — two-column: ScoreOrb on the left, verdict + meta on
+   the right. Mockup reference: trax-doctor-mockup.html lines 1652-1840
+   (.hero section), simplified to score-orb + summary text. */
+
+.hero {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 56px;
+  align-items: center;
+  background: linear-gradient(180deg, var(--bg-elevated), var(--bg-surface));
+  border: 1px solid var(--border-medium);
+  border-radius: 28px;
+  padding: 40px 48px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cyan),
+    var(--violet),
+    transparent
+  );
+  opacity: 0.6;
+}
+
+.orbWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.audioPill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 182, 39, 0.08);
+  border: 1px solid rgba(255, 182, 39, 0.25);
+  color: var(--amber);
+  text-transform: none;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 40px;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.headline em {
+  font-style: italic;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.metaList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 36px;
+  margin: 8px 0 0;
+}
+
+.metaItem dt {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+}
+
+.metaItem dd {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.complexityState {
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+}
+
+.note {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  line-height: 1.6;
+  margin: 4px 0 0;
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 32px;
+    text-align: center;
+  }
+  .summary {
+    align-items: center;
+  }
+  .metaList {
+    justify-content: center;
+  }
+  .eyebrow {
+    justify-content: center;
+  }
+  .headline {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+  .headline {
+    font-size: 26px;
+  }
+}

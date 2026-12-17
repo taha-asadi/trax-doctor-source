@@ -1,0 +1,338 @@
+/* MixReportPanel — Phase 2B technical readout. Multi-card layout with
+   a frequency / dynamics / stereo / headroom row, then masking + an
+   actionable items stack underneath. */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.headLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+}
+
+.headTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.scorePill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 8px 14px;
+  background: rgba(0, 240, 255, 0.06);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: 12px;
+}
+
+.scorePillLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.scorePillValue {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: var(--cyan);
+}
+
+.scorePillMax {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-left: 2px;
+}
+
+.empty {
+  font-size: 15px;
+  color: var(--text-body);
+  line-height: 1.6;
+  padding: 20px;
+  background: var(--bg-glass);
+  border: 1px dashed var(--border-medium);
+  border-radius: 14px;
+}
+
+.empty code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.cardHead h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.tilt,
+.metaTag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-medium);
+  color: var(--text-secondary);
+  background: var(--bg-glass-strong);
+}
+
+.tilt_balanced {
+  color: var(--mint);
+  border-color: rgba(0, 245, 160, 0.3);
+  background: rgba(0, 245, 160, 0.06);
+}
+
+.tilt_dark,
+.tilt_bright {
+  color: var(--amber);
+  border-color: rgba(255, 182, 39, 0.3);
+  background: rgba(255, 182, 39, 0.06);
+}
+
+.tagOk {
+  color: var(--mint);
+  border-color: rgba(0, 245, 160, 0.3);
+  background: rgba(0, 245, 160, 0.06);
+}
+
+.tagWarn {
+  color: var(--amber);
+  border-color: rgba(255, 182, 39, 0.3);
+  background: rgba(255, 182, 39, 0.06);
+}
+
+.bandList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.bandRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--text-body);
+}
+
+.bandRow dt {
+  color: var(--text-tertiary);
+}
+
+.bandRow dd {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.alert {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--pink);
+  padding: 8px 12px;
+  background: rgba(255, 0, 110, 0.05);
+  border: 1px solid rgba(255, 0, 110, 0.25);
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
+.proseBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.proseLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.proseLabelAccent {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.proseList {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+.maskingCard,
+.actionableCard {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cardSubhead {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.maskingList,
+.actionableList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.maskingItem,
+.actionableItem {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-soft);
+}
+
+.severity {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  height: fit-content;
+  align-self: flex-start;
+  border: 1px solid;
+}
+
+.severity_minor .severity {
+  color: var(--mint);
+  background: rgba(0, 245, 160, 0.06);
+  border-color: rgba(0, 245, 160, 0.3);
+}
+
+.severity_moderate .severity {
+  color: var(--amber);
+  background: rgba(255, 182, 39, 0.06);
+  border-color: rgba(255, 182, 39, 0.3);
+}
+
+.severity_severe .severity,
+.severity_critical .severity {
+  color: var(--pink);
+  background: rgba(255, 0, 110, 0.06);
+  border-color: rgba(255, 0, 110, 0.3);
+}
+
+.maskingBody,
+.actionableBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.maskingHeadline,
+.actionableHeadline {
+  font-size: 15px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.freqRange {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.maskingSuggestion,
+.actionableSuggestion {
+  font-size: 14px;
+  color: var(--text-body);
+  margin: 4px 0 0;
+  line-height: 1.6;
+}
+
+.targetValue {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--cyan);
+  margin-top: 4px;
+}

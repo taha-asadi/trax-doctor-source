@@ -1,0 +1,206 @@
+/* PricingTiers — three tier cards in a row. Pro elevated visually. */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.row {
+  /* Phase 5.4.1 — two tier cards instead of three. Capped width so
+     the cards stay comfortable instead of stretching across a wide
+     viewport (~430px each at 880px container, which reads as
+     "premium / deliberate" rather than "thin / lonely"). */
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: stretch;
+  max-width: 880px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+}
+
+/* ── Card chrome ─────────────────────────────────────────────── */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 36px 32px 32px;
+  border-radius: 22px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-glass);
+  transition:
+    border-color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.card:hover {
+  border-color: var(--border-medium);
+  transform: translateY(-2px);
+}
+
+/* Pro tier elevation — gradient background, brighter border, lifted
+   shadow, the cyan→violet badge anchor. Reads as the recommended path. */
+.popular {
+  border-color: rgba(0, 240, 255, 0.45);
+  background: linear-gradient(
+    180deg,
+    rgba(0, 240, 255, 0.06),
+    rgba(157, 78, 221, 0.05)
+  );
+  box-shadow: 0 16px 48px rgba(0, 240, 255, 0.08);
+  transform: translateY(-4px);
+}
+
+.popular:hover {
+  border-color: rgba(0, 240, 255, 0.65);
+  transform: translateY(-6px);
+}
+
+.popularBadge {
+  position: absolute;
+  top: -12px;
+  left: 28px;
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  color: #0a0a14;
+  border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(0, 240, 255, 0.3);
+}
+
+.cardName {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 52px;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.cadenceLabel {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.savingNote {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--mint);
+  margin-top: -4px;
+}
+
+.cardDescription {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.bullets {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.bullet {
+  position: relative;
+  padding-left: 24px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.bullet::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 6px rgba(0, 240, 255, 0.4);
+}
+
+.popular .bullet::before {
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+}
+
+/* ── CTA button ─────────────────────────────────────────────── */
+
+.cta {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-glass-strong);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+  border-color: var(--cyan);
+  background: var(--bg-elevated);
+}
+
+.ctaPopular {
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  color: #0a0a14;
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(0, 240, 255, 0.22);
+}
+
+.ctaPopular:hover {
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  color: #0a0a14;
+  border-color: transparent;
+  box-shadow: 0 14px 32px rgba(0, 240, 255, 0.32);
+}

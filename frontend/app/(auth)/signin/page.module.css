@@ -1,0 +1,60 @@
+/* Auth page sub-styles — shared between signin/signup. The card chrome
+   lives in AuthCard.module.css; this file is just the inner-content
+   bits (OAuth button stack, divider, fineprint, error banner). */
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0 20px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-soft);
+}
+
+.fineprint {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  text-align: center;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.fineprint a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.fineprint a:hover {
+  color: var(--text-primary);
+}
+
+.errorBanner {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--pink);
+  padding: 10px 14px;
+  background: rgba(255, 0, 110, 0.05);
+  border: 1px solid rgba(255, 0, 110, 0.2);
+  border-radius: 10px;
+  margin-bottom: 16px;
+  text-align: center;
+}

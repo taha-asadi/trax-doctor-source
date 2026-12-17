@@ -1,0 +1,304 @@
+/* /upload — functional drop surface + doctor + quota line.
+   Layout mirrors the landing hero (two-column on desktop, single on
+   mobile) but without intro animations. */
+
+.page {
+  min-height: calc(100vh - 73px);
+  padding: 56px 24px 96px;
+  position: relative;
+  z-index: 2;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 12px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 56px;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0 0 12px;
+}
+
+.title em {
+  font-style: italic;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 560px;
+  margin: 0 0 24px;
+}
+
+/* "First analysis is on us" — same chrome as the Phase 2 placeholder. */
+.firstAnalysis {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: rgba(0, 245, 160, 0.06);
+  border: 1px solid rgba(0, 245, 160, 0.2);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.firstAnalysis strong {
+  color: var(--mint);
+}
+
+.firstAnalysisDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 6px var(--mint);
+}
+
+/* "Last free analysis" warning. */
+.lastFree {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: rgba(255, 182, 39, 0.06);
+  border: 1px solid rgba(255, 182, 39, 0.25);
+  border-radius: 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.lastFree strong {
+  color: var(--amber);
+}
+
+.lastFreeBadge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--amber);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 182, 39, 0.1);
+  border: 1px solid rgba(255, 182, 39, 0.3);
+  flex-shrink: 0;
+}
+
+/* Drop + doctor grid. */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 48px;
+  align-items: start;
+}
+
+.dropColumn {
+  min-width: 0;
+}
+
+.demoRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.demoLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.demoBtn {
+  padding: 8px 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  cursor: not-allowed;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.7;
+}
+
+.demoBadge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-soft);
+  color: var(--text-tertiary);
+}
+
+/* Quota readout under the drop surface. */
+.quota {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-tertiary);
+  padding: 10px 14px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+}
+
+.quota strong {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.quotaSep {
+  color: var(--text-tertiary);
+  opacity: 0.5;
+}
+
+.quotaDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 6px var(--mint);
+}
+
+.quotaDotWarn {
+  background: var(--amber);
+  box-shadow: 0 0 6px var(--amber);
+}
+
+/* Doctor column on the right. */
+.doctorColumn {
+  position: relative;
+  aspect-ratio: 1 / 1;
+}
+
+.doctorGlow {
+  position: absolute;
+  inset: 5%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 240, 255, 0.1),
+    rgba(157, 78, 221, 0.05) 50%,
+    transparent 75%
+  );
+  border-radius: 50%;
+  animation: uploadDoctorPulse 4s ease-in-out infinite;
+}
+
+@keyframes uploadDoctorPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+.doctorCharacter {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doctorCharacter svg {
+  width: 85% !important;
+  height: 85% !important;
+}
+
+.doctorBadge {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-medium);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .doctorColumn {
+    max-width: 320px;
+    margin: 0 auto;
+    order: -1;
+  }
+  .title {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 32px 16px 80px;
+  }
+  .title {
+    font-size: 32px;
+  }
+  .doctorColumn {
+    max-width: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doctorGlow {
+    animation: none;
+  }
+}

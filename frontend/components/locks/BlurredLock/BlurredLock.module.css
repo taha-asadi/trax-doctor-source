@@ -1,0 +1,116 @@
+/* BlurredLock — wraps content; renders briefly clean then blurs +
+   overlays an upgrade card. */
+
+.wrap {
+  position: relative;
+  isolation: isolate;
+}
+
+.content {
+  transition:
+    filter 0.45s ease-out,
+    opacity 0.45s ease-out;
+  pointer-events: none;
+  user-select: none;
+}
+
+.contentBlurred {
+  filter: blur(4px);
+  opacity: 0.4;
+}
+
+/* Click-anywhere overlay sits above the blurred content. It's a
+   native <button> so keyboard activation works for free.
+
+   align-items: flex-start (not center) so the upgrade card pins to
+   the TOP of the section — visible-but-blocked pattern reads stronger
+   when the lock prompt is at the same Y as the section's eyebrow
+   instead of vertically centered (which made producers scroll past
+   blurred content before hitting the CTA). The overlay still covers
+   the whole section so clicks anywhere open the modal. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  appearance: none;
+  background: rgba(8, 8, 14, 0.35);
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
+  padding: 32px 24px 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  animation: overlayIn 0.45s ease-out;
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 34px;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  border-radius: 18px;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.4),
+    0 0 28px rgba(0, 240, 255, 0.1);
+  max-width: 420px;
+  text-align: center;
+}
+
+.lockIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 240, 255, 0.12),
+    rgba(157, 78, 221, 0.1)
+  );
+  color: var(--cyan);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+}
+
+.copy {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  color: #0a0a14;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .overlay {
+    transition: none;
+    animation: none;
+  }
+}

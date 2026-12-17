@@ -1,0 +1,202 @@
+/* IntroSequence — CSS ported from docs/handoff/mockups/quantusphere-landing.html
+   lines 100-260. Container is a fixed full-screen overlay; the logo div sits
+   centered via margin-based centering (NOT transform translate) so the
+   imperative fly-to-nav can animate left/top/width/height/margin without
+   the transform-vs-animation-fill-mode conflict described in HANDOFF §11. */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg-void);
+  pointer-events: none;
+  transition:
+    background 0.6s var(--ease-out-quart),
+    opacity 0.4s ease;
+}
+
+.dimming {
+  background: transparent;
+}
+
+.exit {
+  opacity: 0;
+}
+
+/* The text stack sits a bit below the logo. */
+.textStack {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 180px);
+  transform: translate(-50%, 0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  opacity: 1;
+  transition: opacity 0.5s var(--ease-out-quart);
+}
+
+.fade {
+  opacity: 0;
+}
+
+/* Logo: 260px centered via margin trick. Materializes via introLogoIn. */
+.introLogo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260px;
+  height: 260px;
+  margin-left: -130px;
+  margin-top: -130px;
+  opacity: 0;
+  transform: scale(0.6);
+  filter: drop-shadow(0 0 40px rgba(0, 240, 255, 0.4))
+    drop-shadow(0 0 80px rgba(157, 78, 221, 0.25));
+  animation: introLogoIn 0.8s var(--ease-out-expo) 0.1s forwards;
+  will-change: left, top, width, height, margin, filter, transform;
+}
+
+@keyframes introLogoIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* During flight, kill the materialize animation so framer's
+   imperative animate() owns the element. Transition is handled by
+   framer-motion's animate() call, not CSS, so we don't redeclare
+   transitions here. */
+.flying {
+  animation: none;
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Forces the embedded QuantusphereLogo to fill the .introLogo container.
+   The logo's wrapper uses inline style for size; we override with
+   !important so the parent's animated width/height drives the size. */
+.logoFill {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Text styling. */
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 14px;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  opacity: 0;
+  animation: introFadeUp 0.6s var(--ease-out-expo) 1s forwards;
+}
+
+.product {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 72px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  opacity: 0;
+  animation: introFadeUp 0.6s var(--ease-out-expo) 1.3s forwards;
+}
+
+.product em {
+  font-style: italic;
+  font-weight: 300;
+  background: linear-gradient(90deg, var(--cyan), var(--violet) 60%, var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  opacity: 0;
+  animation: introFadeUp 0.6s var(--ease-out-expo) 1.7s forwards;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 8px var(--mint);
+  animation: introPulse 1.2s ease-in-out infinite;
+}
+
+.statusText {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+@keyframes introFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Mobile — shrink the logo + product wordmark to fit 375px. */
+@media (max-width: 768px) {
+  .introLogo {
+    width: 180px;
+    height: 180px;
+    margin-left: -90px;
+    margin-top: -90px;
+  }
+  .product {
+    font-size: 48px;
+  }
+  .brand {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+  }
+  .textStack {
+    top: calc(50% + 130px);
+    gap: 18px;
+  }
+}
+
+/* Reduced motion: skip the materialize and fade-up keyframes — the
+   component logic also short-circuits the flight phase. */
+@media (prefers-reduced-motion: reduce) {
+  .introLogo,
+  .brand,
+  .product,
+  .status,
+  .dot {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

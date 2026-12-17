@@ -1,0 +1,33 @@
+/* UserAvatar — gradient circle with initials or remote image. */
+
+.wrap {
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  color: var(--bg-void);
+  font-weight: 500;
+  flex-shrink: 0;
+  box-shadow: 0 8px 24px rgba(0, 240, 255, 0.15);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Free-tier / signed-out look — muted gray gradient. */
+.muted {
+  background: linear-gradient(135deg, var(--text-secondary), var(--text-tertiary));
+  box-shadow: none;
+}
+
+.initials {
+  line-height: 1;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

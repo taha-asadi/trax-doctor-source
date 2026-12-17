@@ -1,0 +1,85 @@
+/* LiveDashboardView — wraps the same section stack the static dashboard
+   uses, but the page-level shell handles the decorative waveform
+   backdrop (which fades out once the analysis settles). */
+
+.waveformWrap {
+  position: relative;
+  margin-bottom: -32px;
+  height: 88px;
+  opacity: 0.6;
+  transition: opacity 1.2s ease-out;
+  pointer-events: none;
+}
+
+.waveformFaded {
+  opacity: 0;
+}
+
+/* Audio-path banner — shared chrome with the static page. */
+.audioBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 22px;
+  background: rgba(255, 182, 39, 0.04);
+  border: 1px solid rgba(255, 182, 39, 0.2);
+  border-radius: 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.audioBannerLeft strong {
+  color: var(--amber);
+  margin-right: 2px;
+}
+
+.audioBannerLeft code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.audioBannerLink {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-medium);
+  border-radius: 999px;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.audioBannerLink:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.errorBanner {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  padding: 16px 20px;
+  background: rgba(255, 0, 110, 0.04);
+  border: 1px solid rgba(255, 0, 110, 0.25);
+  border-radius: 14px;
+}
+
+.errorBanner strong {
+  color: var(--pink);
+  display: block;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 720px) {
+  .audioBanner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

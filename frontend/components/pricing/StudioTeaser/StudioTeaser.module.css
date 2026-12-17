@@ -1,0 +1,125 @@
+/* StudioTeaser — informational, lead-capture only. Violet-leaning
+   gradient border so it reads as "future / mysterious" instead of
+   competing with the Pro card's cyan-violet glow above. */
+
+.section {
+  position: relative;
+  padding: 40px 44px;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(157, 78, 221, 0.07),
+    rgba(0, 240, 255, 0.04)
+  );
+  border: 1px solid rgba(157, 78, 221, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 880px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* Subtle gradient accent rail on the left, mirroring the Buddy
+   verdict-block visual language but in violet-first ordering so it
+   reads as the future-tier counterpart to the Pro card's
+   cyan-first treatment. */
+.section::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--violet), var(--cyan));
+  box-shadow: 0 0 12px rgba(157, 78, 221, 0.35);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.sub {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-body);
+  max-width: 640px;
+}
+
+.bullets {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--violet);
+  box-shadow: 0 0 6px rgba(157, 78, 221, 0.45);
+}
+
+.cta {
+  appearance: none;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  color: #0a0a14;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 20px rgba(157, 78, 221, 0.22);
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(157, 78, 221, 0.34);
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 28px 22px 26px 28px;
+  }
+}

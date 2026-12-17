@@ -1,0 +1,271 @@
+/* PricingPreview — three tier cards in a row on the marketing
+   landing. Full pricing comparison + checkout lives at /pricing. */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 72px 0;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 720px;
+}
+
+.headEyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.headTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(28px, 3.5vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.headSub {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+/* Phase 5.4.1 — two tier cards + one Studio teaser callout. The
+   grid still hosts three children; the third is styled as the
+   informational callout (not a tier card) and reads visually
+   differently — violet-leaning, smaller, lead-capture only. */
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Studio teaser — third slot in the row, not a tier card. Violet-
+   first treatment so it reads as "future / informational" rather
+   than competing with Pro's cyan-violet "buy this" treatment. */
+.studioCallout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 22px 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(157, 78, 221, 0.32);
+  background: linear-gradient(
+    180deg,
+    rgba(157, 78, 221, 0.06),
+    rgba(0, 240, 255, 0.04)
+  );
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.25s ease, transform 0.2s ease;
+}
+
+.studioCallout:hover {
+  border-color: rgba(157, 78, 221, 0.55);
+  transform: translateY(-2px);
+}
+
+.studioEyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+.studioName {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.studioBody {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-body);
+  flex: 1;
+}
+
+.studioCta {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--violet);
+  transition: color 0.2s ease;
+}
+
+.studioCallout:hover .studioCta {
+  color: var(--cyan);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 26px;
+  border-radius: 18px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-glass);
+  transition: border-color 0.25s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-medium);
+}
+
+/* Pro tier gets the cyan-violet treatment to stand out. */
+.popular {
+  border-color: rgba(0, 240, 255, 0.4);
+  background: linear-gradient(
+    180deg,
+    rgba(0, 240, 255, 0.05),
+    rgba(157, 78, 221, 0.04)
+  );
+}
+
+.popular:hover {
+  border-color: rgba(0, 240, 255, 0.6);
+}
+
+.popularBadge {
+  position: absolute;
+  top: -10px;
+  left: 24px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  color: #0a0a14;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.cardName {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 44px;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.cadence {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.cardDescription {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-body);
+}
+
+.bullets {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.bullet {
+  position: relative;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.bullet::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
+}
+
+.cta {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-glass-strong);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+  border-color: var(--cyan);
+  background: var(--bg-elevated);
+}
+
+/* Pro tier CTA is the brand gradient — primary visual emphasis. */
+.ctaPopular {
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  color: #0a0a14;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.ctaPopular:hover {
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  color: #0a0a14;
+  border-color: transparent;
+}

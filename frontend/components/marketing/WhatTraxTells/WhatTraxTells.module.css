@@ -1,0 +1,156 @@
+/* WhatTraxTells — 2x2 grid of "what the product tells you" cards. */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 72px 0;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 720px;
+}
+
+.headEyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.headTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(28px, 3.5vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 28px 28px 32px;
+  border-radius: 18px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-glass);
+  transition: border-color 0.25s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* Per-card cyan/violet/mint/amber left rail. Same vocabulary as the
+   audit's dimension grid + the verdict block — keeps the design
+   language consistent between marketing and product. */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+}
+
+.accent_cyan {
+  border-color: rgba(0, 240, 255, 0.22);
+}
+.accent_cyan::before {
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+.accent_violet {
+  border-color: rgba(157, 78, 221, 0.22);
+}
+.accent_violet::before {
+  background: var(--violet);
+  box-shadow: 0 0 10px rgba(157, 78, 221, 0.4);
+}
+
+.accent_mint {
+  border-color: rgba(0, 245, 160, 0.22);
+}
+.accent_mint::before {
+  background: var(--mint);
+  box-shadow: 0 0 10px rgba(0, 245, 160, 0.4);
+}
+
+.accent_amber {
+  border-color: rgba(255, 182, 39, 0.22);
+}
+.accent_amber::before {
+  background: var(--amber);
+  box-shadow: 0 0 10px rgba(255, 182, 39, 0.4);
+}
+
+.card:hover.accent_cyan {
+  border-color: rgba(0, 240, 255, 0.45);
+}
+.card:hover.accent_violet {
+  border-color: rgba(157, 78, 221, 0.45);
+}
+.card:hover.accent_mint {
+  border-color: rgba(0, 245, 160, 0.45);
+}
+.card:hover.accent_amber {
+  border-color: rgba(255, 182, 39, 0.45);
+}
+
+.cardEyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.accent_cyan .cardEyebrow {
+  color: var(--cyan);
+}
+.accent_violet .cardEyebrow {
+  color: var(--violet);
+}
+.accent_mint .cardEyebrow {
+  color: var(--mint);
+}
+.accent_amber .cardEyebrow {
+  color: var(--amber);
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.cardBody {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-body);
+}
